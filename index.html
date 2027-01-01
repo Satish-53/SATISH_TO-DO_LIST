@@ -308,6 +308,26 @@
             color: var(--red);
         }
 
+        .task-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.edit-button {
+    padding: 8px 11px;
+    border: 0;
+    border-radius: 9px;
+    background: #edf1ff;
+    color: #3658d4;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.edit-button:hover {
+    background: #dfe6ff;
+}
         .empty-state {
             display: none;
             padding: 34px 18px;
@@ -590,6 +610,33 @@
                     : "task-text";
                 taskText.textContent = task.text;
 
+                const taskActions = document.createElement("div");
+taskActions.className = "task-actions";
+
+const editButton = document.createElement("button");
+editButton.className = "edit-button";
+editButton.type = "button";
+editButton.textContent = "Edit";
+
+editButton.addEventListener("click", function () {
+    const updatedText = prompt("Edit your task:", task.text);
+
+    if (updatedText === null) {
+        return;
+    }
+
+    const newText = updatedText.trim();
+
+    if (newText === "") {
+        alert("Task cannot be empty.");
+        return;
+    }
+
+    task.text = newText;
+    saveTasks();
+    renderTasks();
+});
+                
                 const deleteButton = document.createElement("button");
                 deleteButton.className = "delete-button";
                 deleteButton.type = "button";
@@ -611,7 +658,9 @@
                 taskMain.appendChild(checkbox);
                 taskMain.appendChild(taskText);
                 taskItem.appendChild(taskMain);
-                taskItem.appendChild(deleteButton);
+                taskActions.appendChild(editButton);
+                taskActions.appendChild(deleteButton);
+                taskItem.appendChild(taskActions);
                 taskList.appendChild(taskItem);
             });
         }
